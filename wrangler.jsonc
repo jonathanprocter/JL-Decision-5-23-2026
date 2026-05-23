@@ -8,7 +8,7 @@
   "compatibility_flags": ["nodejs_compat"],
   "routes": [
     {
-      "pattern": "procterai.cc",
+      "pattern": "jan.procterai.cc",
       "custom_domain": true,
     },
   ],
