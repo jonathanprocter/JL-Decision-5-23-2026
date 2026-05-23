@@ -2,8 +2,16 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "jl-decision-5-23-2026",
   "main": "server/worker.ts",
+  "workers_dev": true,
+  "preview_urls": true,
   "compatibility_date": "2026-05-23",
   "compatibility_flags": ["nodejs_compat"],
+  "routes": [
+    {
+      "pattern": "procterai.cc",
+      "custom_domain": true,
+    },
+  ],
   "assets": {
     "binding": "ASSETS",
     "directory": "./dist/public",
