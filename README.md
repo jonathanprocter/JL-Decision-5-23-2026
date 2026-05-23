@@ -112,6 +112,45 @@ The envs above are system envs, when use env in website code, refer `server/_cor
 
 ---
 
+## Cloudflare Workers Deployment
+
+This repo is Cloudflare-ready as a full-stack Worker:
+
+- React/Vite builds into `dist/public`.
+- `server/worker.ts` handles `/api/health` and `/api/trpc`.
+- `wrangler.jsonc` serves the SPA through Workers static assets and routes API requests through the Worker.
+
+Local Cloudflare build:
+
+```bash
+pnpm build:cloudflare
+pnpm exec wrangler deploy --dry-run
+```
+
+Cloudflare preview:
+
+```bash
+pnpm dev:cloudflare
+```
+
+First deploy:
+
+```bash
+wrangler login
+wrangler secret put ANTHROPIC_API_KEY
+pnpm deploy:cloudflare
+```
+
+Optional model override:
+
+```bash
+wrangler secret put ANTHROPIC_MODEL
+```
+
+The app defaults to `claude-opus-4-7`. Do not commit Cloudflare secrets, `.env` files, or Wrangler-generated output.
+
+---
+
 ## Frontend Workflow
 
 1. Choose a design style before you write any frontend code according to Design Guide (color, font, shadow, art style). Remember to edit `client/src/index.css` for global theming and add needed font using google font cdn in `client/index.html`.
